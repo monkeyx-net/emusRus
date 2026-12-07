@@ -1,164 +1,394 @@
-[gd_scene load_steps=9 format=3 uid="uid://i0iwiuv7bxd1"]
+[gd_scene load_steps=12 format=3 uid="uid://i0iwiuv7bxd1"]
 
-[ext_resource type="Theme" uid="uid://cj2nwdww8ixx2" path="res://themes/default.tres" id="1_hyk8p"]
-[ext_resource type="Script" uid="uid://cp72766cpskhs" path="res://scenes/main/scripts/main.gd" id="2_hujxm"]
-[ext_resource type="Script" uid="uid://hoi4x55fmbb2" path="res://scenes/main/scripts/tab_container.gd" id="2_iuonh"]
-[ext_resource type="Texture2D" uid="uid://cwy5k5m2mew65" path="res://assets/graphics/icons/Xelu_Free_Controller&Key_Prompts/Xbox Series/XboxSeriesX_LT.png" id="3_k2fmo"]
-[ext_resource type="Script" uid="uid://b4a0knu7uk30p" path="res://scenes/main/scripts/item_list.gd" id="3_ow5a4"]
-[ext_resource type="Script" uid="uid://bucai2pismp6m" path="res://scenes/main/texture_button.gd" id="4_l3cfh"]
-[ext_resource type="Texture2D" uid="uid://boyhiehdvwybg" path="res://assets/graphics/icons/Xelu_Free_Controller&Key_Prompts/Xbox Series/XboxSeriesX_RT.png" id="5_6q06x"]
+[ext_resource type="Theme" uid="uid://cj2nwdww8ixx2" path="res://themes/default.tres" id="1_theme"]
+[ext_resource type="Script" uid="uid://cp72766cpskhs" path="res://scenes/main/scripts/main.gd" id="2_main"]
+[ext_resource type="Texture2D" uid="uid://d36eo8k0b53u1" path="res://assets/graphics/emusRus_icon.png" id="3_logo"]
+[ext_resource type="Texture2D" uid="uid://be8dd4ix54rup" path="res://assets/graphics/icons/Xelu_Free_Controller&Key_Prompts/Xbox Series/XboxSeriesX_LB.png" id="4_lb"]
+[ext_resource type="Texture2D" uid="uid://d2v6x02wm7v24" path="res://assets/graphics/icons/Xelu_Free_Controller&Key_Prompts/Xbox Series/XboxSeriesX_RB.png" id="5_rb"]
+[ext_resource type="Texture2D" uid="uid://deu7yusp37ka7" path="res://assets/graphics/icons/Xelu_Free_Controller&Key_Prompts/Xbox Series/XboxSeriesX_A.png" id="6_a"]
+[ext_resource type="Texture2D" uid="uid://b80lf7mntfprf" path="res://assets/graphics/icons/Xelu_Free_Controller&Key_Prompts/Xbox Series/XboxSeriesX_B.png" id="7_b"]
+[ext_resource type="Texture2D" uid="uid://c52gya30ywtxx" path="res://assets/graphics/systems/org.es_de.frontend.svg" id="8_esde"]
 
-[sub_resource type="StyleBoxLine" id="StyleBoxLine_6q06x"]
-color = Color(0.4392157, 0.9607843, 0, 1)
-thickness = 10
-vertical = true
+[sub_resource type="ButtonGroup" id="TabGroup"]
+
+[sub_resource type="ButtonGroup" id="ESDESectionGroup"]
 
 [node name="Main" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = 22.0
-offset_right = -3.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("1_hyk8p")
-script = ExtResource("2_hujxm")
+theme = ExtResource("1_theme")
+script = ExtResource("2_main")
 
-[node name="Panel" type="Panel" parent="."]
+[node name="Background" type="ColorRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+color = Color(0.043, 0.059, 0.09, 1)
 
-[node name="MarginContainer" type="MarginContainer" parent="Panel"]
+[node name="Margin" type="MarginContainer" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 24
 
-[node name="TabContainer" type="TabContainer" parent="Panel/MarginContainer"]
+[node name="Layout" type="VBoxContainer" parent="Margin"]
 layout_mode = 2
-theme_override_constants/icon_separation = 25
+theme_override_constants/separation = 24
+
+[node name="Header" type="HBoxContainer" parent="Margin/Layout"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Brand" type="HBoxContainer" parent="Margin/Layout/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 14
+
+[node name="Logo" type="TextureRect" parent="Margin/Layout/Header/Brand"]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+texture = ExtResource("3_logo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="Margin/Layout/Header/Brand"]
+layout_mode = 2
+theme_type_variation = &"BrandLabel"
+text = "emusRus"
+
+[node name="Tabs" type="HBoxContainer" parent="Margin/Layout/Header"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="LBHint" type="TextureRect" parent="Margin/Layout/Header/Tabs"]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+texture = ExtResource("4_lb")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PillBar" type="PanelContainer" parent="Margin/Layout/Header/Tabs"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"PillBar"
+
+[node name="Pills" type="HBoxContainer" parent="Margin/Layout/Header/Tabs/PillBar"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="ESDETab" type="Button" parent="Margin/Layout/Header/Tabs/PillBar/Pills"]
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"PillButton"
+toggle_mode = true
+button_pressed = true
+button_group = SubResource("TabGroup")
+text = "ES-DE"
+
+[node name="EmulatorsTab" type="Button" parent="Margin/Layout/Header/Tabs/PillBar/Pills"]
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"PillButton"
+toggle_mode = true
+button_group = SubResource("TabGroup")
+text = "Emulators"
+
+[node name="SettingsTab" type="Button" parent="Margin/Layout/Header/Tabs/PillBar/Pills"]
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"PillButton"
+toggle_mode = true
+button_group = SubResource("TabGroup")
+text = "Settings"
+
+[node name="RBHint" type="TextureRect" parent="Margin/Layout/Header/Tabs"]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+texture = ExtResource("5_rb")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Meta" type="HBoxContainer" parent="Margin/Layout/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 2
+
+[node name="VersionLabel" type="Label" parent="Margin/Layout/Header/Meta"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "v0.0.1"
+
+[node name="Pages" type="TabContainer" parent="Margin/Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
 current_tab = 0
-script = ExtResource("2_iuonh")
+tabs_visible = false
 
-[node name="ES-DE" type="MarginContainer" parent="Panel/MarginContainer/TabContainer"]
+[node name="ESDE" type="HBoxContainer" parent="Margin/Layout/Pages"]
 layout_mode = 2
-tooltip_text = "Manage ES-DE"
+theme_override_constants/separation = 24
 metadata/_tab_index = 0
 
-[node name="MarginContainer" type="MarginContainer" parent="Panel/MarginContainer/TabContainer/ES-DE"]
+[node name="Sidebar" type="PanelContainer" parent="Margin/Layout/Pages/ESDE"]
+custom_minimum_size = Vector2(320, 0)
 layout_mode = 2
 
-[node name="SplitContainer" type="SplitContainer" parent="Panel/MarginContainer/TabContainer/ES-DE/MarginContainer"]
-layout_mode = 2
-theme_override_constants/minimum_grab_thickness = 10
-theme_override_constants/autohide = 0
-theme_override_styles/split_bar_background = SubResource("StyleBoxLine_6q06x")
-split_offset = 300
-touch_dragger_enabled = true
-drag_area_highlight_in_editor = true
-
-[node name="MarginContainer" type="MarginContainer" parent="Panel/MarginContainer/TabContainer/ES-DE/MarginContainer/SplitContainer"]
-layout_mode = 2
-
-[node name="Panel" type="Panel" parent="Panel/MarginContainer/TabContainer/ES-DE/MarginContainer/SplitContainer/MarginContainer"]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="Panel/MarginContainer/TabContainer/ES-DE/MarginContainer/SplitContainer/MarginContainer/Panel"]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -147.5
-offset_right = 147.5
-offset_bottom = 26.0
-grow_horizontal = 2
-text = "ES-DE Settings"
-horizontal_alignment = 1
-
-[node name="ESDEItemList" type="ItemList" parent="Panel/MarginContainer/TabContainer/ES-DE/MarginContainer/SplitContainer/MarginContainer/Panel"]
+[node name="SidebarItems" type="VBoxContainer" parent="Margin/Layout/Pages/ESDE/Sidebar"]
 unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = -1
-anchor_top = 0.035
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = 0.41999817
-grow_horizontal = 2
-grow_vertical = 2
-item_count = 3
-item_0/text = "BASIC INFO"
-item_1/text = "ADVANCED INFO"
-item_2/text = "BACKUP"
-script = ExtResource("3_ow5a4")
-
-[node name="MarginContainer2" type="MarginContainer" parent="Panel/MarginContainer/TabContainer/ES-DE/MarginContainer/SplitContainer"]
 layout_mode = 2
+theme_override_constants/separation = 6
 
-[node name="ESDEPanel" type="Panel" parent="Panel/MarginContainer/TabContainer/ES-DE/MarginContainer/SplitContainer/MarginContainer2"]
+[node name="SidebarTitle" type="Label" parent="Margin/Layout/Pages/ESDE/Sidebar/SidebarItems"]
+layout_mode = 2
+theme_type_variation = &"SectionLabel"
+text = "ES-DE"
+
+[node name="OverviewButton" type="Button" parent="Margin/Layout/Pages/ESDE/Sidebar/SidebarItems"]
+layout_mode = 2
+theme_type_variation = &"SidebarButton"
+toggle_mode = true
+button_pressed = true
+button_group = SubResource("ESDESectionGroup")
+text = "Overview"
+alignment = 0
+
+[node name="AdvancedButton" type="Button" parent="Margin/Layout/Pages/ESDE/Sidebar/SidebarItems"]
+layout_mode = 2
+theme_type_variation = &"SidebarButton"
+toggle_mode = true
+button_group = SubResource("ESDESectionGroup")
+text = "Advanced"
+alignment = 0
+
+[node name="BackupButton" type="Button" parent="Margin/Layout/Pages/ESDE/Sidebar/SidebarItems"]
+layout_mode = 2
+theme_type_variation = &"SidebarButton"
+toggle_mode = true
+button_group = SubResource("ESDESectionGroup")
+text = "Backup"
+alignment = 0
+
+[node name="Content" type="PanelContainer" parent="Margin/Layout/Pages/ESDE"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Sections" type="TabContainer" parent="Margin/Layout/Pages/ESDE/Content"]
 unique_name_in_owner = true
+layout_mode = 2
+current_tab = 0
+tabs_visible = false
+
+[node name="Overview" type="ScrollContainer" parent="Margin/Layout/Pages/ESDE/Content/Sections"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+follow_focus = true
+metadata/_tab_index = 0
+
+[node name="OverviewBody" type="VBoxContainer" parent="Margin/Layout/Pages/ESDE/Content/Sections/Overview"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="StatusCard" type="PanelContainer" parent="Margin/Layout/Pages/ESDE/Content/Sections/Overview/OverviewBody"]
+layout_mode = 2
+theme_type_variation = &"CardPanel"
+
+[node name="Row" type="HBoxContainer" parent="Margin/Layout/Pages/ESDE/Content/Sections/Overview/OverviewBody/StatusCard"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Icon" type="TextureRect" parent="Margin/Layout/Pages/ESDE/Content/Sections/Overview/OverviewBody/StatusCard/Row"]
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 2
+texture = ExtResource("8_esde")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Text" type="VBoxContainer" parent="Margin/Layout/Pages/ESDE/Content/Sections/Overview/OverviewBody/StatusCard/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 4
+
+[node name="Name" type="Label" parent="Margin/Layout/Pages/ESDE/Content/Sections/Overview/OverviewBody/StatusCard/Row/Text"]
+layout_mode = 2
+theme_type_variation = &"HeaderLabel"
+text = "EmulationStation Desktop Edition"
+
+[node name="Status" type="HBoxContainer" parent="Margin/Layout/Pages/ESDE/Content/Sections/Overview/OverviewBody/StatusCard/Row/Text"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="StatusDot" type="Label" parent="Margin/Layout/Pages/ESDE/Content/Sections/Overview/OverviewBody/StatusCard/Row/Text/Status"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "●"
+
+[node name="StatusText" type="Label" parent="Margin/Layout/Pages/ESDE/Content/Sections/Overview/OverviewBody/StatusCard/Row/Text/Status"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Checking…"
+
+[node name="ESDEVersion" type="Label" parent="Margin/Layout/Pages/ESDE/Content/Sections/Overview/OverviewBody/StatusCard/Row/Text/Status"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+
+[node name="InstallButton" type="Button" parent="Margin/Layout/Pages/ESDE/Content/Sections/Overview/OverviewBody/StatusCard/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"AccentButton"
+text = "Install"
+
+[node name="ConfigTitle" type="Label" parent="Margin/Layout/Pages/ESDE/Content/Sections/Overview/OverviewBody"]
+layout_mode = 2
+theme_type_variation = &"SectionLabel"
+text = "CONFIGURATION"
+
+[node name="InfoRows" type="VBoxContainer" parent="Margin/Layout/Pages/ESDE/Content/Sections/Overview/OverviewBody"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Advanced" type="CenterContainer" parent="Margin/Layout/Pages/ESDE/Content/Sections"]
 visible = false
 layout_mode = 2
-
-[node name="Label" type="Label" parent="Panel/MarginContainer/TabContainer/ES-DE/MarginContainer/SplitContainer/MarginContainer2/ESDEPanel"]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -773.5
-offset_right = 791.5
-offset_bottom = 26.0
-grow_horizontal = 2
-text = "ES-DE etc"
-horizontal_alignment = 1
-
-[node name="ItemList" type="ItemList" parent="Panel/MarginContainer/TabContainer/ES-DE/MarginContainer/SplitContainer/MarginContainer2/ESDEPanel"]
-unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = -1
-anchor_top = 0.05
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -0.40000153
-grow_horizontal = 2
-grow_vertical = 2
-max_columns = 3
-fixed_column_width = 200
-
-[node name="EMULATORS" type="MarginContainer" parent="Panel/MarginContainer/TabContainer"]
-visible = false
-layout_mode = 2
-tooltip_text = "Manage ES-DE"
 metadata/_tab_index = 1
 
-[node name="SETTINGS" type="MarginContainer" parent="Panel/MarginContainer/TabContainer"]
+[node name="Label" type="Label" parent="Margin/Layout/Pages/ESDE/Content/Sections/Advanced"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Advanced ES-DE options are coming soon."
+
+[node name="Backup" type="CenterContainer" parent="Margin/Layout/Pages/ESDE/Content/Sections"]
 visible = false
 layout_mode = 2
-tooltip_text = "Manage ES-DE"
 metadata/_tab_index = 2
 
-[node name="LeftTextureButton" type="TextureButton" parent="Panel"]
-layout_mode = 1
-offset_right = 100.0
-offset_bottom = 100.0
-texture_normal = ExtResource("3_k2fmo")
-stretch_mode = 4
-script = ExtResource("4_l3cfh")
+[node name="Label" type="Label" parent="Margin/Layout/Pages/ESDE/Content/Sections/Backup"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Backup and sync are coming soon."
 
-[node name="RightTextureButton" type="TextureButton" parent="Panel"]
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -100.0
-offset_bottom = 100.0
-grow_horizontal = 0
-texture_normal = ExtResource("5_6q06x")
-stretch_mode = 4
-script = ExtResource("4_l3cfh")
+[node name="Emulators" type="PanelContainer" parent="Margin/Layout/Pages"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="Empty" type="VBoxContainer" parent="Margin/Layout/Pages/Emulators"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Title" type="Label" parent="Margin/Layout/Pages/Emulators/Empty"]
+layout_mode = 2
+theme_type_variation = &"HeaderLabel"
+text = "Emulators"
+horizontal_alignment = 1
+
+[node name="Body" type="Label" parent="Margin/Layout/Pages/Emulators/Empty"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Download and configure RetroArch, MAME, Dolphin and PPSSPP — coming soon."
+horizontal_alignment = 1
+
+[node name="Settings" type="PanelContainer" parent="Margin/Layout/Pages"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="Empty" type="VBoxContainer" parent="Margin/Layout/Pages/Settings"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Title" type="Label" parent="Margin/Layout/Pages/Settings/Empty"]
+layout_mode = 2
+theme_type_variation = &"HeaderLabel"
+text = "Settings"
+horizontal_alignment = 1
+
+[node name="Body" type="Label" parent="Margin/Layout/Pages/Settings/Empty"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "emusRus preferences — coming soon."
+horizontal_alignment = 1
+
+[node name="Footer" type="HBoxContainer" parent="Margin/Layout"]
+layout_mode = 2
+theme_override_constants/separation = 28
+alignment = 2
+
+[node name="Select" type="HBoxContainer" parent="Margin/Layout/Footer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Icon" type="TextureRect" parent="Margin/Layout/Footer/Select"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+texture = ExtResource("6_a")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Margin/Layout/Footer/Select"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Select"
+
+[node name="Back" type="HBoxContainer" parent="Margin/Layout/Footer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Icon" type="TextureRect" parent="Margin/Layout/Footer/Back"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+texture = ExtResource("7_b")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Margin/Layout/Footer/Back"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Back"
+
+[node name="SwitchTab" type="HBoxContainer" parent="Margin/Layout/Footer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="LB" type="TextureRect" parent="Margin/Layout/Footer/SwitchTab"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+texture = ExtResource("4_lb")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RB" type="TextureRect" parent="Margin/Layout/Footer/SwitchTab"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+texture = ExtResource("5_rb")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Margin/Layout/Footer/SwitchTab"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Switch tab"
